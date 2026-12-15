@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --oro-metal: linear-gradient(135deg, #8a6a1e 0%, #e6c878 28%, #c59b38 52%, #f3dd9e 74%, #8a6a1e 100%);
+}
+
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  background: #2a0a12;
+  background-image: radial-gradient(circle at 50% 0%, #5a1424 0%, #2a0a12 70%);
+  background-attachment: fixed;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: #3b2a22;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@layer components {
+  .shell { @apply relative mx-auto w-full max-w-[480px] min-h-screen bg-perla overflow-hidden shadow-[0_0_60px_rgba(0,0,0,0.55)]; }
+  .oro-texto {
+    background: var(--oro-metal);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .oro-fondo { background: var(--oro-metal); }
+  .seccion { @apply px-6 py-14; }
+  .titulo { @apply font-cinzel text-[22px] tracking-[0.12em] text-center leading-snug; }
+  .filete { @apply mx-auto my-4 h-px w-24; background: linear-gradient(90deg, transparent, #c59b38, transparent); }
+  .tarjeta { @apply rounded-sm border border-oro/50 bg-perla/80 shadow-[0_8px_24px_-12px_rgba(90,20,36,0.35)]; }
+  .btn-oro {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 font-cinzel text-[13px] font-semibold tracking-[0.16em] text-vino-oscuro shadow-[0_6px_18px_-6px_rgba(138,106,30,0.8)] transition active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vino;
+    background: var(--oro-metal);
+  }
+  .btn-linea {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-oro px-6 py-2.5 font-cinzel text-[12px] font-semibold tracking-[0.14em] text-vino transition active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vino;
+  }
+  .campo { @apply w-full rounded-sm border border-oro/60 bg-perla px-4 py-3 font-jakarta text-[14px] text-vino-oscuro placeholder:text-vino/40 focus:border-vino focus:outline-none focus:ring-1 focus:ring-vino; }
+}
+
+@keyframes flotar { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
+@keyframes giro { to { transform: rotate(360deg) } }
+@keyframes pulso { 0% { box-shadow: 0 0 0 0 rgba(197,155,56,.55) } 100% { box-shadow: 0 0 0 16px rgba(197,155,56,0) } }
+.animar-flotar { animation: flotar 3.2s ease-in-out infinite; }
+.animar-giro { animation: giro 6s linear infinite; }
+.animar-pulso { animation: pulso 1.8s ease-out infinite; }
