@@ -20,11 +20,11 @@ export const EVENTO = {
   disenoUrl: 'https://wa.me/51969277412',
 }
 
-// Música: coloca tu archivo en public/assets/nuestra-cancion.mp3
+// Música: coloca tu archivo en public/assets/musica.m4a
 export const CANCION = {
   titulo: 'La La Love You',
   artista: 'El Fin del Mundo',
-  src: '/assets/nuestra-cancion.mp3',
+  src: '/assets/musica.m4a',
 }
 
 export const MEDIA = {
@@ -33,13 +33,13 @@ export const MEDIA = {
   // El video de apertura trae su propio audio; en true se silencia para que suene solo la música.
   videoAperturaSilenciado: true,
   videoCalendario: '/assets/calendario-22.mp4',
-  ubicacion: '/assets/ubicacion-virgo.jpg',
+  ubicacion: '/assets/local-virgo.jpg',
 }
 
 export const GALERIA = [
-  { src: '/assets/foto-salon-tutora.jpg', alt: 'El salón completo junto a la tutora', w: 1400, h: 1048 },
-  { src: '/assets/foto-grupo-casacas.jpg', alt: 'El grupo con casacas en el parque', w: 1400, h: 1274 },
-  { src: '/assets/foto-companeros.jpg', alt: 'Dos compañeros con el uniforme del colegio', w: 1000, h: 1501 },
+  { src: '/assets/galeria-salon.jpg', alt: 'El salón completo junto a la tutora', w: 1400, h: 1048 },
+  { src: '/assets/galeria-parque.jpg', alt: 'El grupo con casacas en el parque', w: 1400, h: 1274 },
+  { src: '/assets/galeria-companeros.jpg', alt: 'Dos compañeros con el uniforme del colegio', w: 1000, h: 1501 },
 ]
 
 export const AUTORIDADES = [

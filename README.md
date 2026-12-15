@@ -2,18 +2,15 @@
 
 React + Vite + Tailwind CSS. Listo para Vercel.
 
-## Archivos multimedia (public/assets/)
-- portada-sobre.jpg, ubicacion-virgo.jpg, foto-salon-tutora.jpg, foto-grupo-casacas.jpg, foto-companeros.jpg  (listos)
-- apertura-sobre.mp4, calendario-22.mp4  (listos)
-- nuestra-cancion.mp3  (listo)
+## Multimedia (public/assets/ → se sirve como /assets/)
+portada-sobre.jpg, local-virgo.jpg, galeria-salon.jpg, galeria-parque.jpg,
+galeria-companeros.jpg, musica.m4a, apertura-sobre.mp4, calendario-22.mp4
 
 ## Uso
     npm install
-    npm run dev       # desarrollo
-    npm run build     # genera /dist
+    npm run dev
+    npm run build
 
-## Deploy en Vercel
-Importa el repositorio (o arrastra la carpeta). Framework: Vite. Build: `npm run build`. Output: `dist`.
-
-## Ajustes rápidos
-Todos los textos y datos están en `src/data/config.js`.
+## Vercel
+Framework: Vite · Build: `npm run build` · Output: `dist`.
+Textos y rutas: `src/data/config.js`.

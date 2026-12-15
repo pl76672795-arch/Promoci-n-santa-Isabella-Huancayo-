@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { EVENTO } from '../data/config'
+import Titulo from './Titulo'
+import Reveal from './Reveal'
 
 export default function Rsvp() {
   const [nombre, setNombre] = useState('')
@@ -28,10 +30,9 @@ export default function Rsvp() {
   )
 
   return (
-    <section id="confirmar" className="seccion scroll-mt-4 bg-vino text-perla" aria-label="Confirmar asistencia">
-      <h2 className="titulo text-oro-claro">Confirmar asistencia</h2>
-      <div className="filete" />
-      <p className="text-center font-cormorant text-[18px] italic text-perla/85">Tu presencia hará inolvidable este día</p>
+    <section id="confirmar" className="seccion scroll-mt-4 fondo-vino text-perla" aria-label="Confirmar asistencia">
+      <Titulo tono="claro">Confirmar asistencia</Titulo>
+      <p className="text-center font-cormorant text-[21px] italic text-perla/85">Tu presencia hará inolvidable este día</p>
 
       <form onSubmit={enviar} className="mt-7 space-y-5" noValidate>
         <div>

@@ -1,32 +1,42 @@
+import { useContext } from 'react'
 import { EVENTO, GALERIA } from '../data/config'
+import { ListoContext } from './Reveal'
+import Esquinas from './Esquinas'
+
+const d = (ms) => ({ '--d': `${ms}ms` })
 
 export default function Hero() {
+  const listo = useContext(ListoContext)
   return (
-    <header className="relative bg-gradient-to-b from-vino-oscuro via-vino to-vino px-6 pb-16 pt-14 text-center text-perla">
-      <p className="font-cinzel text-[11px] tracking-[0.3em] text-oro-claro">CLASS OF {EVENTO.promocion}</p>
-      <p className="mx-auto mt-3 max-w-[320px] font-cormorant text-[15px] italic leading-snug text-perla/80">
-        {EVENTO.institucion}
-      </p>
+    <header className={`relative bg-gradient-to-b from-vino-oscuro via-vino to-[#4a0f1d] px-7 pb-20 pt-16 text-center text-perla ${listo ? 'hero-on' : ''}`}>
+      <div className="pointer-events-none absolute inset-3 border border-oro/45" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-[18px] border border-oro/20" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true"><Esquinas /></div>
 
-      <div className="relative mx-auto mt-8 w-[78%]">
-        <div className="absolute -inset-2 rounded-t-full border border-oro/70" aria-hidden="true" />
+      <p className="hero-item font-cinzel text-[12px] tracking-[0.34em] text-oro-claro" style={d(100)}>CLASS OF {EVENTO.promocion}</p>
+      <p className="hero-item mx-auto mt-3 max-w-[310px] font-cormorant text-[17px] italic leading-snug text-perla/80" style={d(250)}>{EVENTO.institucion}</p>
+
+      <div className="relative mx-auto mt-9 w-[76%]">
+        <div className="hero-item absolute -inset-2.5 rounded-t-full border border-oro/70" style={d(400)} aria-hidden="true" />
+        <div className="hero-item absolute -inset-5 rounded-t-full border border-oro/25" style={d(500)} aria-hidden="true" />
         <img
           src={GALERIA[0].src}
           alt={GALERIA[0].alt}
           width={GALERIA[0].w}
           height={GALERIA[0].h}
-          className="relative aspect-[3/4] w-full rounded-t-full border-[3px] border-oro object-cover object-[50%_40%] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.6)]"
+          className="hero-foto relative aspect-[3/4] w-full rounded-t-full border-[3px] border-oro object-cover object-[50%_40%] shadow-[0_24px_44px_-12px_rgba(0,0,0,0.7)]"
         />
       </div>
 
-      <h1 className="mt-10 font-cinzel text-[38px] font-semibold leading-none tracking-[0.08em] oro-texto">{EVENTO.siglas}</h1>
-      <p className="mt-2 font-cinzel text-[13px] tracking-[0.35em] text-perla/90">PROMOCIÓN {EVENTO.promocion}</p>
-      <div className="filete" />
-      <p className="mx-auto max-w-[300px] font-vibes text-[30px] leading-tight text-oro-claro">“{EVENTO.lema}”</p>
-      <p className="mt-8 font-cormorant text-[19px] font-medium text-perla">{EVENTO.nombreEvento}</p>
-      <p className="mt-1 font-jakarta text-[13px] tracking-wide text-perla/75">
-        {EVENTO.fechaTexto} · {EVENTO.horaTexto}
-      </p>
+      <h1 className="hero-item mt-12 font-cinzel text-[38px] font-semibold leading-none tracking-[0.06em] oro-brillo" style={d(1100)}>{EVENTO.siglas}</h1>
+      <p className="hero-item mt-3 font-cinzel text-[14px] tracking-[0.4em] text-perla/90" style={d(1250)}>PROMOCIÓN {EVENTO.promocion}</p>
+      <div className="hero-item filete" style={d(1400)} />
+      <p className="hero-item mx-auto max-w-[320px] font-vibes text-[34px] leading-[1.15] text-oro-claro [text-wrap:balance]" style={d(1500)}>“{EVENTO.lema}”</p>
+
+      <div className="hero-item mx-auto mt-10 max-w-[300px] border-y border-oro/50 py-5" style={d(1700)}>
+        <p className="font-cormorant text-[23px] font-semibold leading-tight text-perla">{EVENTO.nombreEvento}</p>
+        <p className="mt-2 font-jakarta text-[13px] tracking-wide text-perla/80">{EVENTO.fechaTexto} · {EVENTO.horaTexto}</p>
+      </div>
     </header>
   )
 }

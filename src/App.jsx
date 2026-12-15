@@ -15,12 +15,15 @@ import Galeria from './components/Galeria'
 import Integrantes from './components/Integrantes'
 import Rsvp from './components/Rsvp'
 import Footer from './components/Footer'
+import ScrollProgress from './components/ScrollProgress'
+import { ListoContext } from './components/Reveal'
 
 export default function App() {
   const audio = useAudio(CANCION.src)
   const [abierta, setAbierta] = useState(false)
 
   return (
+    <ListoContext.Provider value={abierta}>
     <div className="shell">
       <main>
         <Hero />
@@ -38,7 +41,9 @@ export default function App() {
 
       {abierta && <FloatingMusic playing={audio.playing} onToggle={audio.toggle} />}
       {abierta && <Confetti />}
+      {abierta && <ScrollProgress />}
       <EnvelopeGate onOpen={audio.play} onDone={() => setAbierta(true)} />
     </div>
+    </ListoContext.Provider>
   )
 }

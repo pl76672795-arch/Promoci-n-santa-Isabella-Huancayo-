@@ -1,4 +1,6 @@
 import { CANCION } from '../data/config'
+import Titulo from './Titulo'
+import Reveal from './Reveal'
 
 const fmt = (s) => {
   if (!isFinite(s)) return '0:00'
@@ -22,9 +24,8 @@ export default function MusicPlayer({ audio }) {
   }
 
   return (
-    <section className="seccion bg-marfil pb-12 pt-14" aria-label="Nuestra canción">
-      <h2 className="titulo text-vino">Nuestra Canción</h2>
-      <div className="filete" />
+    <section className="seccion papel-marfil pb-12 pt-14" aria-label="Nuestra canción">
+      <Titulo tono="oscuro">Nuestra Canción</Titulo>
       <div className="tarjeta mx-auto mt-6 flex max-w-[340px] items-center gap-4 p-4">
         <div className={`grid h-16 w-16 shrink-0 place-items-center rounded-full border-2 border-oro bg-vino-oscuro ${playing ? 'animar-giro' : ''}`}>
           <span className="grid h-5 w-5 place-items-center rounded-full bg-perla"><span className="h-2 w-2 rounded-full bg-vino-oscuro" /></span>

@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { GALERIA } from '../data/config'
+import Titulo from './Titulo'
+import Reveal from './Reveal'
 
 export default function Galeria() {
   const [abierta, setAbierta] = useState(null)
@@ -19,20 +21,25 @@ export default function Galeria() {
   }, [abierta, cerrar, mover])
 
   return (
-    <section className="seccion bg-marfil" aria-label="Galería">
-      <h2 className="titulo text-vino">Nuestros recuerdos</h2>
-      <div className="filete" />
+    <section className="seccion papel-marfil" aria-label="Galería">
+      <Titulo tono="oscuro">Nuestros recuerdos</Titulo>
 
-      <div className="mt-6 grid grid-cols-2 gap-3">
-        <button onClick={() => setAbierta(0)} className="col-span-2 overflow-hidden rounded-sm border border-oro/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-vino" aria-label="Ampliar: salón completo con la tutora">
-          <img src={GALERIA[0].src} alt={GALERIA[0].alt} width={GALERIA[0].w} height={GALERIA[0].h} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-        </button>
-        <button onClick={() => setAbierta(1)} className="overflow-hidden rounded-sm border border-oro/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-vino" aria-label="Ampliar: grupo con casacas">
-          <img src={GALERIA[1].src} alt={GALERIA[1].alt} width={GALERIA[1].w} height={GALERIA[1].h} loading="lazy" className="aspect-[3/4] w-full object-cover" />
-        </button>
-        <button onClick={() => setAbierta(2)} className="overflow-hidden rounded-sm border border-oro/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-vino" aria-label="Ampliar: compañeros con uniforme">
-          <img src={GALERIA[2].src} alt={GALERIA[2].alt} width={GALERIA[2].w} height={GALERIA[2].h} loading="lazy" className="aspect-[3/4] w-full object-cover object-top" />
-        </button>
+      <div className="mt-7 grid grid-cols-2 gap-3.5">
+        <Reveal variante="zoom" className="col-span-2">
+          <button onClick={() => setAbierta(0)} className="marco-doble block w-full overflow-hidden rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-vino" aria-label="Ampliar: salón completo con la tutora">
+            <img src={GALERIA[0].src} alt={GALERIA[0].alt} width={GALERIA[0].w} height={GALERIA[0].h} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+          </button>
+        </Reveal>
+        <Reveal retraso={80}>
+          <button onClick={() => setAbierta(1)} className="marco-doble block w-full overflow-hidden rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-vino" aria-label="Ampliar: grupo con casacas">
+            <img src={GALERIA[1].src} alt={GALERIA[1].alt} width={GALERIA[1].w} height={GALERIA[1].h} loading="lazy" className="aspect-[3/4] w-full object-cover" />
+          </button>
+        </Reveal>
+        <Reveal retraso={180}>
+          <button onClick={() => setAbierta(2)} className="marco-doble block w-full overflow-hidden rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-vino" aria-label="Ampliar: compañeros con uniforme">
+            <img src={GALERIA[2].src} alt={GALERIA[2].alt} width={GALERIA[2].w} height={GALERIA[2].h} loading="lazy" className="aspect-[3/4] w-full object-cover object-top" />
+          </button>
+        </Reveal>
       </div>
 
       {abierta !== null && (
