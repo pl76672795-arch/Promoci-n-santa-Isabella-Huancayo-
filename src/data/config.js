@@ -1,11 +1,13 @@
 // Todos los datos del evento en un solo lugar.
 export const EVENTO = {
   institucion: 'Institución Educativa Emblemática Nacional "Santa Isabel" – Huancayo',
+  institucionCorta: 'I.E.E. Nacional "Santa Isabel" · Huancayo',
   promocion: '2026',
   siglas: 'S.H.A.N.H.E.T.',
   lema: 'Siempre hermanos, aunque nuestra historia esté terminando',
   nombreEvento: 'Ceremonia y Fiesta de Promoción',
   fechaTexto: 'Martes 22 de diciembre de 2026',
+  fechaCorta: '22 · DICIEMBRE · 2026',
   horaTexto: '12:00 m.',
   // 12:00 m. hora de Perú (UTC-5)
   fechaISO: '2026-12-22T12:00:00-05:00',
@@ -21,10 +23,10 @@ export const EVENTO = {
   catalogoUrl: 'https://cyp-catalogo-evento.vercel.app',
 }
 
-// Música: coloca tu archivo en public/assets/musica.m4a
+// Música: archivo oficial en public/assets/musica.m4a
 export const CANCION = {
-  titulo: 'La La Love You',
-  artista: 'El Fin del Mundo',
+  titulo: 'El Fin del Mundo',
+  artista: 'La La Love You (feat. Axolotes Mexicanos)',
   src: '/assets/musica.m4a',
 }
 
@@ -35,12 +37,57 @@ export const MEDIA = {
   videoAperturaSilenciado: true,
   videoCalendario: '/assets/calendario-22.mp4',
   ubicacion: '/assets/local-virgo.jpg',
+  marcoLaureles: '/assets/marco-laureles.jpg',
+  fondoVinoLujo: '/assets/fondo-vino-lujo.jpg',
+  birreteOro: '/assets/birrete-oro.jpg',
+  texturaPapel: '/assets/textura-papel.jpg',
 }
 
 export const GALERIA = [
-  { src: '/assets/galeria-salon.jpg', alt: 'El salón completo junto a la tutora', w: 1400, h: 1048 },
-  { src: '/assets/galeria-parque.jpg', alt: 'El grupo con casacas en el parque', w: 1400, h: 1274 },
-  { src: '/assets/galeria-companeros.jpg', alt: 'Dos compañeros con el uniforme del colegio', w: 1000, h: 1501 },
+  {
+    src: '/assets/galeria-salon.jpg',
+    alt: 'El salón completo junto a la tutora',
+    caption: 'Nuestra promoción completa',
+    w: 1274,
+    h: 1048,
+  },
+  {
+    src: '/assets/galeria-piramide.jpg',
+    alt: 'Integrantes de la promoción en el patio de Santa Isabel',
+    caption: 'Orgullo isabelino',
+    w: 1066,
+    h: 1600,
+  },
+  {
+    src: '/assets/galeria-companeros.jpg',
+    alt: 'Compañeros con el uniforme del colegio',
+    caption: 'Hermanos de aula',
+    w: 1000,
+    h: 1501,
+  },
+  {
+    src: '/assets/galeria-parque.jpg',
+    alt: 'El grupo con casacas en el parque',
+    caption: 'Tardes inolvidables',
+    w: 1280,
+    h: 1164,
+  },
+  {
+    src: '/assets/galeria-noche.jpg',
+    alt: 'Alumnos y padres de familia reunidos de noche',
+    caption: 'Familia S.H.A.N.H.E.T.',
+    w: 1280,
+    h: 720,
+  },
+]
+
+export const PALETA_GALA = [
+  { nombre: 'Borgoña', color: '#5A1424' },
+  { nombre: 'Champán', color: '#D6B87A' },
+  { nombre: 'Negro Gala', color: '#1E1B1C' },
+  { nombre: 'Azul Noche', color: '#1B2A4A' },
+  { nombre: 'Esmeralda', color: '#1F5342' },
+  { nombre: 'Marfil', color: '#EAE1D0' },
 ]
 
 export const AUTORIDADES = [

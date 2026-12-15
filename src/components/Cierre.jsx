@@ -1,8 +1,6 @@
 import { useState } from 'react'
-import { EVENTO } from '../data/config'
+import { EVENTO, MEDIA } from '../data/config'
 import Reveal from './Reveal'
-import Emblema from './Emblema'
-import Esquinas from './Esquinas'
 
 export default function Cierre({ onCelebrar }) {
   const [hecho, setHecho] = useState(false)
@@ -13,27 +11,60 @@ export default function Cierre({ onCelebrar }) {
     setTimeout(() => setHecho(false), 3200)
   }
 
+  const irConfirmar = () => {
+    document.getElementById('confirmar')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   return (
-    <section className="seccion fondo-vino overflow-hidden px-6 pb-24 pt-20 text-center text-perla" aria-label="Despedida">
-      <div className="pointer-events-none absolute inset-3 border border-oro/40" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true"><Esquinas /></div>
+    <>
+      {/* Despedida luminosa con ilustración dorada de birrete y laureles */}
+      <section className="seccion fondo-laureles pb-14 pt-16 text-center text-vino-oscuro" aria-label="Agradecimiento">
+        <Reveal>
+          <p className="font-vibes text-[56px] leading-[0.92] text-vino">Gracias</p>
+          <p className="mt-1 font-cormorant text-[22px] italic text-oro-oscuro">por acompañarnos</p>
+          <p className="mx-auto mt-4 max-w-[310px] font-cormorant text-[20px] leading-snug text-vino/85">
+            Un día para agradecer, abrazarnos y celebrar todo lo vivido.
+          </p>
+          <p className="mt-3 font-vibes text-[38px] leading-none text-vino">
+            ¡Nos vemos en nuestra gala!
+          </p>
+        </Reveal>
 
-      <Reveal variante="zoom"><Emblema className="mx-auto h-24 w-24" /></Reveal>
-      <Reveal retraso={120}><p className="mt-5 font-vibes text-[68px] leading-[0.95] oro-brillo">Te esperamos</p></Reveal>
-      <Reveal retraso={220}>
-        <div className="filete" />
-        <p className="mx-auto max-w-[300px] font-cormorant text-[21px] italic leading-snug text-perla/90 [text-wrap:balance]">
-          Un día para agradecer, abrazarnos y celebrar todo lo vivido. Siempre hermanos.
-        </p>
-        <p className="mt-6 font-cinzel text-[13px] tracking-[0.28em] text-oro-claro">{EVENTO.fechaTexto.toUpperCase()}</p>
-        <p className="mt-1 font-jakarta text-[13px] tracking-wide text-perla/75">{EVENTO.horaTexto} · {EVENTO.lugar}</p>
-      </Reveal>
+        <Reveal variante="zoom" retraso={140} className="mx-auto mt-4 max-w-[270px]">
+          <img
+            src={MEDIA.birreteOro}
+            alt="Birrete de graduación y corona de laureles dorados"
+            className="mx-auto w-full mix-blend-multiply"
+            loading="lazy"
+          />
+        </Reveal>
+      </section>
 
-      <Reveal retraso={320} className="mt-10">
-        <button onClick={celebrar} className="btn-oro animar-pulso px-9 py-4 text-[13px]">
-          {hecho ? '¡SIEMPRE HERMANOS!' : 'TOCA PARA CELEBRAR'}
-        </button>
-      </Reveal>
-    </section>
+      {/* Cierre en terciopelo borgoña con confeti interactivo */}
+      <section className="seccion fondo-terciopelo pb-14 pt-12 text-center text-perla" aria-label="Celebración final">
+        <Reveal>
+          <p className="font-vibes text-[44px] leading-none oro-brillo">¡Siempre hermanos!</p>
+          <p className="mt-3 font-cinzel text-[12px] tracking-[0.26em] text-oro-claro">
+            {EVENTO.siglas} · {EVENTO.fechaCorta}
+          </p>
+          <p className="mt-1 font-jakarta text-[12.5px] text-perla/75">
+            {EVENTO.horaTexto} · {EVENTO.lugar}
+          </p>
+        </Reveal>
+
+        <Reveal retraso={120} className="mx-auto mt-7 flex max-w-[310px] flex-col gap-3">
+          <button type="button" onClick={celebrar} className="btn-oro animar-pulso w-full py-4">
+            {hecho ? '¡PROMOCIÓN 2026!' : '¡CELEBRAR!'}
+          </button>
+          <button
+            type="button"
+            onClick={irConfirmar}
+            className="rounded-full border border-oro/65 bg-white/10 px-7 py-3.5 font-cinzel text-[12px] font-semibold tracking-[0.16em] text-perla backdrop-blur-sm transition active:scale-[0.97]"
+          >
+            CONFIRMAR ASISTENCIA
+          </button>
+        </Reveal>
+      </section>
+    </>
   )
 }
