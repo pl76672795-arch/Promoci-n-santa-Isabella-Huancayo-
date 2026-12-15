@@ -72,7 +72,7 @@ body {
   pointer-events: none;
   z-index: 0;
 }
-.fondo-laureles > * { position: relative; z-index: 1; }
+.fondo-laureles > :not(.fixed):not(.absolute) { position: relative; z-index: 1; }
 
 .fondo-papel-sol {
   position: relative;
@@ -89,7 +89,7 @@ body {
   pointer-events: none;
   z-index: 0;
 }
-.fondo-papel-sol > * { position: relative; z-index: 1; }
+.fondo-papel-sol > :not(.fixed):not(.absolute) { position: relative; z-index: 1; }
 
 .fondo-terciopelo {
   position: relative;
@@ -106,7 +106,7 @@ body {
   pointer-events: none;
   z-index: 0;
 }
-.fondo-terciopelo > * { position: relative; z-index: 1; }
+.fondo-terciopelo > :not(.fixed):not(.absolute) { position: relative; z-index: 1; }
 
 /* ---------- Tarjetas y marcos editoriales ---------- */
 .tarjeta-editorial {

@@ -33,7 +33,7 @@ export default function MusicPlayer({ audio }) {
 
       {/* Tarjeta tocadiscos de lujo en terciopelo borgoña */}
       <Reveal variante="zoom" retraso={120} className="fondo-terciopelo mx-auto mt-7 max-w-[355px] overflow-hidden rounded-[26px] border border-oro/60 px-6 pb-7 pt-8 text-perla shadow-[0_26px_54px_-18px_rgba(45,8,18,0.75)]">
-        <div className="pointer-events-none absolute inset-2.5 rounded-[20px] border border-oro/25" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-2.5 z-[1] rounded-[20px] border border-oro/25" aria-hidden="true" />
 
         {/* Vinilo giratorio + brazo dorado animado */}
         <div className="relative mx-auto flex h-[196px] w-[228px] items-center justify-center">

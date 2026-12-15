@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { GALERIA } from '../data/config'
 import Reveal from './Reveal'
 
@@ -36,8 +37,9 @@ export default function Galeria() {
   }
 
   return (
+    <>
     <section id="galeria" className="seccion scroll-mt-4 fondo-terciopelo text-center text-perla" aria-label="Galería de recuerdos">
-      <div className="pointer-events-none absolute inset-3.5 rounded-2xl border border-oro/25" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-3.5 z-[1] rounded-2xl border border-oro/25" aria-hidden="true" />
 
       <Reveal>
         <p className="font-cinzel text-[10.5px] tracking-[0.3em] text-oro-claro">MOMENTOS QUE QUEDAN PARA SIEMPRE</p>
@@ -129,11 +131,11 @@ export default function Galeria() {
           </button>
         </Reveal>
       </div>
-
-      {/* Lightbox con swipe táctil */}
+    </section>
+    {/* Lightbox con swipe táctil */}
       {abierta !== null && (
-        <div
-          className="fixed inset-y-0 left-1/2 z-[60] flex w-full max-w-[480px] -translate-x-1/2 flex-col bg-[#1b040a]/95 backdrop-blur-md"
+        createPortal(<div
+          className="fixed inset-0 z-[999] flex flex-col bg-[#1b040a]/95 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
           aria-label="Foto ampliada"
@@ -169,8 +171,8 @@ export default function Galeria() {
             <span className="font-jakarta text-[11px] tracking-wider text-perla/65">Desliza para ver más</span>
             <button type="button" onClick={() => mover(1)} aria-label="Foto siguiente" className="grid h-11 w-11 place-items-center rounded-full border border-oro text-xl text-oro-claro active:scale-90">›</button>
           </div>
-        </div>
+        </div>, document.body)
       )}
-    </section>
+    </>
   )
 }

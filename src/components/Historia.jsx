@@ -6,8 +6,8 @@ export default function Historia() {
   return (
     <section className="seccion fondo-terciopelo overflow-hidden px-6 py-16 text-center text-perla" aria-label="Nuestra historia y lema">
       {/* Marco interior dorado sutil */}
-      <div className="pointer-events-none absolute inset-3.5 rounded-2xl border border-oro/30" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-[19px] rounded-xl border border-oro/15" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-3.5 z-[1] rounded-2xl border border-oro/30" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-[19px] z-[1] rounded-xl border border-oro/15" aria-hidden="true" />
 
       <Reveal>
         <p className="font-cinzel text-[11px] tracking-[0.3em] text-oro-claro">NUESTRA HISTORIA</p>
