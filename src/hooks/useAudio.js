@@ -49,6 +49,11 @@ export default function useAudio(src) {
     if (!a || !a.duration) return
     a.currentTime = Math.min(Math.max(ratio, 0), 1) * a.duration
   }, [])
+  const skip = useCallback((seg) => {
+    const a = ref.current
+    if (!a || !a.duration) return
+    a.currentTime = Math.min(Math.max(a.currentTime + seg, 0), a.duration - 0.1)
+  }, [])
 
-  return { playing, time, duration, play, pause, toggle, restart, seek }
+  return { playing, time, duration, play, pause, toggle, restart, seek, skip }
 }

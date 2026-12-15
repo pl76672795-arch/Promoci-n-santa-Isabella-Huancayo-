@@ -1,13 +1,23 @@
 import { EVENTO } from '../data/config'
 
+const MENSAJE = 'Hola CyP Invitaciones 👋 Vi la invitación de la Promoción S.H.A.N.H.E.T. 2026 y me encantó. Quiero una invitación digital para mi evento. ¿Me pueden dar información?'
+const WA = `${EVENTO.disenoUrl}?text=${encodeURIComponent(MENSAJE)}`
+
 export default function Footer() {
   return (
-    <footer className="bg-vino-oscuro px-6 pb-24 pt-10 text-center">
-      <p className="font-vibes text-[30px] text-oro-claro">Siempre hermanos</p>
-      <p className="mt-1 font-cinzel text-[11px] tracking-[0.3em] text-perla/70">{EVENTO.siglas} · 2026</p>
-      <a href={EVENTO.disenoUrl} target="_blank" rel="noopener noreferrer" className="mt-8 inline-block font-jakarta text-[11px] text-perla/45 underline-offset-4 hover:text-perla/70 hover:underline">
+    <footer className="bg-vino-oscuro px-6 pb-28 pt-9 text-center">
+      <div className="filete !mt-0" />
+      <a href={EVENTO.catalogoUrl} target="_blank" rel="noopener noreferrer" className="font-cinzel text-[12px] tracking-[0.18em] text-perla/70 underline-offset-4 transition hover:text-oro-claro hover:underline">
         Diseñado por CyP Invitaciones
       </a>
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+        <a href={EVENTO.catalogoUrl} target="_blank" rel="noopener noreferrer" className="rounded-full border border-oro/50 px-4 py-2 font-jakarta text-[12px] font-medium text-oro-claro transition active:scale-95">
+          Ver catálogo
+        </a>
+        <a href={WA} target="_blank" rel="noopener noreferrer" className="rounded-full border border-oro/50 px-4 py-2 font-jakarta text-[12px] font-medium text-oro-claro transition active:scale-95">
+          Quiero una igual
+        </a>
+      </div>
     </footer>
   )
 }

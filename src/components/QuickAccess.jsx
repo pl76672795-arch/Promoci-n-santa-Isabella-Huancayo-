@@ -1,26 +1,37 @@
+import Reveal from './Reveal'
+
+const Ico = ({ children }) => (
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
+)
+
 const ITEMS = [
-  { id: 'ubicacion', etiqueta: 'Ubicación', icono: 'M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z' },
-  { id: 'programa', etiqueta: 'Programa', icono: 'M7 2v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2h-2V2h-2v2H9V2H7zm-2 8h14v10H5V10z' },
-  { id: 'integrantes', etiqueta: '29 Alumnos', icono: 'M16 11a3 3 0 100-6 3 3 0 000 6zM8 11a3 3 0 100-6 3 3 0 000 6zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13zm8 0c-.3 0-.6 0-1 .1 1.2.8 2 1.9 2 3.4V19h6v-2.5c0-2.3-4.700-3.500-7-3.500z' },
-  { id: 'confirmar', etiqueta: 'Confirmar', icono: 'M9 16.2l-3.5-3.5L4 14.2l5 5 11-11-1.500-1.500L9 16.200z' },
+  { id: 'ubicacion', titulo: 'Ubicación', detalle: 'Salón VIRGO', icono: <Ico><path d="M12 21s-7-6.200-7-11.500A7 7 0 0119 9.500C19 14.800 12 21 12 21z" /><circle cx="12" cy="9.500" r="2.500" /></Ico> },
+  { id: 'programa', titulo: 'Programa', detalle: '7 momentos', icono: <Ico><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3v4M16 3v4M4 10h16M8 14h4M8 17h7" /></Ico> },
+  { id: 'integrantes', titulo: '29 Alumnos', detalle: 'Nuestra promoción', icono: <Ico><circle cx="9" cy="8" r="3" /><path d="M3 20v-1a5 5 0 015-5h2a5 5 0 015 5v1" /><path d="M16 5.200a3 3 0 010 5.600M18 14.300A5 5 0 0121 19v1" /></Ico> },
+  { id: 'confirmar', titulo: 'Confirmar', detalle: 'Tu asistencia', icono: <Ico><circle cx="12" cy="12" r="9" /><path d="M8 12.500l2.800 2.800L16.500 9.500" /></Ico> },
 ]
 
 export default function QuickAccess() {
   const ir = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   return (
-    <nav aria-label="Accesos rápidos" className="-mt-7 px-5">
-      <ul className="grid grid-cols-4 gap-2 rounded-sm border border-oro/60 bg-perla p-3 shadow-[0_10px_28px_-10px_rgba(90,20,36,0.5)]">
-        {ITEMS.map((it) => (
-          <li key={it.id}>
-            <button onClick={() => ir(it.id)} className="flex w-full flex-col items-center gap-1.5 rounded-sm py-1.5 text-vino transition active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-vino">
-              <span className="grid h-11 w-11 place-items-center rounded-full border border-oro bg-marfil">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="#5A1424"><path d={it.icono} /></svg>
+    <section className="papel px-6 pb-14 pt-14" aria-label="Accesos rápidos">
+      <Reveal className="text-center">
+        <p className="font-vibes text-[36px] leading-none text-oro-oscuro">Todo lo que necesitas</p>
+        <p className="mt-2 font-cormorant text-[19px] italic text-vino/75">Toca para ir directo a cada sección</p>
+      </Reveal>
+      <ul className="mt-8 grid grid-cols-2 gap-4">
+        {ITEMS.map((it, i) => (
+          <Reveal as="li" variante="zoom" retraso={i * 90} key={it.id}>
+            <button onClick={() => ir(it.id)} className="tarjeta group flex w-full flex-col items-center px-3 pb-6 pt-7 text-center transition active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vino">
+              <span className="grid h-16 w-16 place-items-center rounded-full border border-oro bg-gradient-to-br from-vino to-vino-oscuro text-oro-claro shadow-[0_8px_16px_-6px_rgba(90,20,36,0.7),inset_0_0_0_3px_rgba(230,200,120,0.25)]">
+                {it.icono}
               </span>
-              <span className="font-jakarta text-[11px] font-semibold leading-tight">{it.etiqueta}</span>
+              <span className="mt-4 font-cinzel text-[16px] font-semibold tracking-[0.08em] text-vino">{it.titulo}</span>
+              <span className="mt-0.5 font-cormorant text-[17px] italic text-oro-oscuro">{it.detalle}</span>
             </button>
-          </li>
+          </Reveal>
         ))}
       </ul>
-    </nav>
+    </section>
   )
 }

@@ -18,6 +18,7 @@ export const EVENTO = {
   vestimentaCaballeros: 'Terno elegante',
   whatsappRSVP: '51912935861',
   disenoUrl: 'https://wa.me/51969277412',
+  catalogoUrl: 'https://cyp-catalogo-evento.vercel.app',
 }
 
 // Música: coloca tu archivo en public/assets/musica.m4a

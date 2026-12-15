@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { CANCION } from './data/config'
 import useAudio from './hooks/useAudio'
 import EnvelopeGate from './components/EnvelopeGate'
@@ -15,12 +15,27 @@ import Galeria from './components/Galeria'
 import Integrantes from './components/Integrantes'
 import Rsvp from './components/Rsvp'
 import Footer from './components/Footer'
+import Cierre from './components/Cierre'
 import ScrollProgress from './components/ScrollProgress'
 import { ListoContext } from './components/Reveal'
 
 export default function App() {
   const audio = useAudio(CANCION.src)
   const [abierta, setAbierta] = useState(false)
+  const confeti = useRef(null)
+
+  const alAbrir = () => {
+    setAbierta(true)
+    setTimeout(() => confeti.current?.lluvia(), 200)
+  }
+  const celebrar = (el) => {
+    const r = el.getBoundingClientRect()
+    const x = r.left + r.width / 2, y = r.top + r.height / 2
+    confeti.current?.explosion(x, y, 120)
+    setTimeout(() => confeti.current?.explosion(x - 70, y + 10, 70), 160)
+    setTimeout(() => confeti.current?.explosion(x + 70, y + 10, 70), 300)
+    navigator.vibrate?.(30)
+  }
 
   return (
     <ListoContext.Provider value={abierta}>
@@ -36,13 +51,14 @@ export default function App() {
         <Galeria />
         <Integrantes />
         <Rsvp />
+        <Cierre onCelebrar={celebrar} />
       </main>
       <Footer />
 
       {abierta && <FloatingMusic playing={audio.playing} onToggle={audio.toggle} />}
-      {abierta && <Confetti />}
+      <Confetti ref={confeti} />
       {abierta && <ScrollProgress />}
-      <EnvelopeGate onOpen={audio.play} onDone={() => setAbierta(true)} />
+      <EnvelopeGate onOpen={audio.play} onDone={alAbrir} />
     </div>
     </ListoContext.Provider>
   )

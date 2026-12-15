@@ -2,17 +2,21 @@ import { useContext } from 'react'
 import { EVENTO, GALERIA } from '../data/config'
 import { ListoContext } from './Reveal'
 import Esquinas from './Esquinas'
+import Emblema from './Emblema'
+import Polvo from './Polvo'
 
 const d = (ms) => ({ '--d': `${ms}ms` })
 
 export default function Hero() {
   const listo = useContext(ListoContext)
   return (
-    <header className={`relative bg-gradient-to-b from-vino-oscuro via-vino to-[#4a0f1d] px-7 pb-20 pt-16 text-center text-perla ${listo ? 'hero-on' : ''}`}>
+    <header className={`relative bg-gradient-to-b from-vino-oscuro via-vino to-[#4a0f1d] overflow-hidden px-7 pb-16 pt-14 text-center text-perla ${listo ? 'hero-on' : ''}`}>
       <div className="pointer-events-none absolute inset-3 border border-oro/45" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-[18px] border border-oro/20" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0" aria-hidden="true"><Esquinas /></div>
 
+      <Polvo />
+      <Emblema className="hero-item mx-auto mb-3 h-24 w-24" />
       <p className="hero-item font-cinzel text-[12px] tracking-[0.34em] text-oro-claro" style={d(100)}>CLASS OF {EVENTO.promocion}</p>
       <p className="hero-item mx-auto mt-3 max-w-[310px] font-cormorant text-[17px] italic leading-snug text-perla/80" style={d(250)}>{EVENTO.institucion}</p>
 
